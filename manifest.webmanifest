@@ -1,0 +1,17 @@
+{
+  "name": "Sloth Nest Menu",
+  "short_name": "Nest Menu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07150f",
+  "theme_color": "#0b2a1a",
+  "description": "Generate a gentle self-care menu at sloth speed. Offline-first. Export a shareable postcard.",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

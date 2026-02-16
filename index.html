@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b2a1a" />
+  <meta name="description" content="Build a gentle self-care menu at sloth speed. Offline-first. Export a shareable postcard." />
+
+  <title>Sloth Nest Menu</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">🦥</div>
+      <div>
+        <h1>Sloth Nest Menu</h1>
+        <p class="subtitle">A gentle self-care “menu” you can actually use today. No hustle. No guilt. Offline.</p>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="Primary">
+      <button id="btn-new" class="btn">New menu</button>
+      <button id="btn-save" class="btn">Save</button>
+      <button id="btn-export" class="btn btn-primary">Export postcard PNG</button>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>How’s your sloth-speed today?</h2>
+
+      <div class="row">
+        <label class="field">
+          <span class="label">Energy</span>
+          <select id="energy">
+            <option value="moss">Moss-level (very low)</option>
+            <option value="branch">Branch-level (low)</option>
+            <option value="canopy" selected>Canopy-level (okay)</option>
+            <option value="sun">Sunbeam-level (good)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="label">Time you have</span>
+          <select id="time">
+            <option value="5">5 minutes</option>
+            <option value="15" selected>15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span class="label">Your vibe</span>
+          <select id="vibe">
+            <option value="calm" selected>Calm + grounded</option>
+            <option value="cozy">Cozy + comfort</option>
+            <option value="reset">Reset + tidy</option>
+            <option value="spark">Tiny spark (creative)</option>
+            <option value="social">Gentle connection</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="label">Menu size</span>
+          <select id="menuSize">
+            <option value="4">4 items (tiny)</option>
+            <option value="6" selected>6 items (just right)</option>
+            <option value="8">8 items (buffet)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row row-tight">
+        <label class="check">
+          <input type="checkbox" id="includeBody" checked />
+          <span>Include body-care (stretch, water, walk)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="includeMind" checked />
+          <span>Include mind-care (journal, breathing)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="includeSpace" checked />
+          <span>Include space-care (tiny tidy, light)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="includeJoy" checked />
+          <span>Include joy (music, doodle, play)</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btn-generate" class="btn btn-primary">Generate my menu</button>
+        <button id="btn-share" class="btn">Copy share link</button>
+      </div>
+
+      <details class="details">
+        <summary>Optional: write a kind note to yourself</summary>
+        <textarea id="note" rows="3" placeholder="e.g., ‘Today counts even if it’s small.’"></textarea>
+      </details>
+
+      <details class="details">
+        <summary>Optional: edit the menu items (custom)</summary>
+        <p class="muted">Your edits stay on this device. Export for a printable/postable version.</p>
+        <div id="editor" class="editor"></div>
+        <button id="btn-add" class="btn">Add custom item</button>
+      </details>
+
+      <div class="tiny muted">
+        Tip: install as an app for offline use.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Your menu</h2>
+
+      <div id="menu" class="menu" aria-live="polite"></div>
+
+      <div class="row">
+        <button id="btn-done" class="btn">Mark one item done</button>
+        <button id="btn-reset-progress" class="btn">Reset progress</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k" id="stat-today">0</div>
+          <div class="v">done today</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="stat-streak">0</div>
+          <div class="v">day streak</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="stat-total">0</div>
+          <div class="v">all-time done</div>
+        </div>
+      </div>
+
+      <div class="card-wrap">
+        <h3>Export postcard preview</h3>
+        <p class="muted">This is what your PNG will look like.</p>
+        <canvas id="postcard" width="1200" height="675" class="canvas"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Saved menus</h2>
+      <div id="saved" class="saved"></div>
+      <p class="muted tiny">Saved locally using your browser storage. No accounts.</p>
+    </section>
+
+    <section class="panel">
+      <h2>About</h2>
+      <p>
+        Sloth Nest Menu is intentionally small.
+        It’s not a life overhaul. It’s a handful of kind options.
+      </p>
+      <ul>
+        <li>Offline-first PWA</li>
+        <li>No trackers, no accounts</li>
+        <li>Share-link is read-only snapshot state in the URL</li>
+      </ul>
+      <p class="tiny muted">Made for Alexandria by Owleggs.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://github.com/owleggsbot/sloth-nest-menu" target="_blank" rel="noreferrer">GitHub</a>
+    <span class="dot">•</span>
+    <button id="btn-reset" class="link">Factory reset (local data)</button>
+  </footer>
+
+  <dialog id="dlg">
+    <form method="dialog" class="dialog">
+      <h3 id="dlg-title">Hi</h3>
+      <p id="dlg-body" class="muted"></p>
+      <div class="row">
+        <button class="btn btn-primary" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
